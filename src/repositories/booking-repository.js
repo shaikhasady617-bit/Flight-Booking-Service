@@ -1,4 +1,4 @@
-import CrudRepository from './repository';
+import CrudRepository from './crud-repository.js';
 import db from '../models/index.cjs';
 
 class BookingRepository extends CrudRepository{
