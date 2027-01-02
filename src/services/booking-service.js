@@ -1,13 +1,18 @@
 import AppError from '../utils/app-error.js';
 import {StatusCodes} from 'http-status-codes';
 import repositories from '../repositories/index.js';
+import axios from 'axios';
+import db from '../models/index.cjs';
 const {BookingRepository}= repositories;
 
 
 export async function createBooking(data){
     try{
-        const booking= await BookingRepository.create(data);
-        return booking;
+        const result = await db.sequelize.transaction(async (t)=>{
+            const flight= await axios.get(`http://localhost:3000/api/v1/flights/${data.flightId}`);
+            console.log('Flight data:', flight.data);
+        })
+        
     }catch(error){
         if(error.name==='SequelizeValidationError'){
             let explanation=[];
